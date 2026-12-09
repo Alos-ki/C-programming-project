@@ -1,0 +1,85 @@
+#include <stdio.h>
+
+int main()
+{
+    int roll[50], count = 0;
+    char name[50][30];
+    float cgpa[50];
+
+    int choice = 0;
+    int searchRoll, i, found;
+
+    while (choice != 4)
+    {
+        printf("\n1. Add Student\n");
+        printf("2. View Students\n");
+        printf("3. Search Student\n");
+        printf("4. Exit\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count < 50)
+                {
+                    printf("Enter roll number: ");
+                    scanf("%d", &roll[count]);
+
+                    printf("Enter name: ");
+                    scanf("%29s", name[count]);
+
+                    printf("Enter CGPA: ");
+                    scanf("%f", &cgpa[count]);
+
+                    count++;
+                    printf("Student added!\n");
+                }
+                else
+                {
+                    printf("Storage full!\n");
+                }
+                break;
+
+            case 2:
+                for (i = 0; i < count; i++)
+                {
+                    printf("%d %d %s %.2f\n",
+                    i + 1, roll[i], name[i], cgpa[i]);
+                }
+                break;
+
+            case 3:
+                printf("Enter roll number: ");
+                scanf("%d", &searchRoll);
+
+                found = 0;
+
+                for (i = 0; i < count; i++)
+                {
+                    if (roll[i] == searchRoll)
+                    {
+                        printf("Name: %s\n", name[i]);
+                        printf("CGPA: %.2f\n", cgpa[i]);
+                        found = 1;
+                        break;
+                    }
+                }
+
+                if (found == 0)
+                    printf("Student not found!\n");
+
+                break;
+
+            case 4:
+                printf("Program ended.\n");
+                break;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
